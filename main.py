@@ -1,30 +1,89 @@
-import api_sol, motor_luz, datetime, time
-from zoneinfo import ZoneInfo
-import os
+import api_sol, motor_luz, os, datetime
 
-os.system("")
-
-horarios = api_sol.obtener_horas_solares()
-
-tiempo_deseado = datetime.datetime.now(ZoneInfo("Europe/Madrid")) + datetime.timedelta(
-    minutes=30
-)
-reloj_simulado = datetime.datetime.now(ZoneInfo("Europe/Madrid")) + datetime.timedelta(
-    minutes=0
-)
+# Cuerpo del programa interactivo (selección de modos, configuración).
+# Para no complicar más, suponemos que la hora en la que
+# se configura el despertador es la del día siguiente.
 
 
-while reloj_simulado <= tiempo_deseado:
-    minutos_restantes = int((tiempo_deseado - reloj_simulado).total_seconds() // 60)
+class exe:
+    def __init__(self):
+        self.amanecer = api_sol.obtener_horas_solares()
+        self.hora_amanecer = datetime.datetime.time(self.amanecer)
+        self.momento_alarma = datetime.datetime.time(self.amanecer)
+        self.tiempo_transicion = 0
+        self.mostrar_modos = [
+            "1 · Sol real",
+            "2 · Hora concreta",
+            "3 · Continuar",
+            "4 · Salir de la simulación",
+        ]
 
-    progreso = motor_luz.calcular_progreso(tiempo_deseado, reloj_simulado)
-    r, g, b = motor_luz.calcular_color_rgb(progreso)
+    def definicion_transicion(self):
+        repetir_transicion = True
+        while repetir_transicion:
+            try:
+                tiempo_transicion = int(
+                    input(
+                        "Determina los minutos de transición solar antes de la alarma (5-60): "
+                    )
+                )
 
-    print(
-        f"\033[38;2;{r};{g};{b}mFaltan {minutos_restantes} minutos para la alarma | RGB: ({r}, {g}, {b})\033[0m"
-    )
+                if tiempo_transicion not in range(5, 61):
+                    print("Determina correctamente los minutos de transición...")
 
-    time.sleep(0.01)
-    reloj_simulado += datetime.timedelta(seconds=1)
+                else:
+                    break
 
-print("¡Fin del tiempo, empieza la alarma!")
+            except ValueError:
+                print("Determina correctamente los minutos de transición...")
+
+    def configuracion_modos(self):
+        repetir_modos = True
+
+        while repetir_modos:
+            try:
+                print("-------------Modos-------------")
+                for modo in self.mostrar_modos:
+                    print(modo)
+                print("- - - - - - - - - - - - - - - -")
+                modo = int(input("Elección (número): "))
+
+                if modo == 1:
+                    print(f"Hora del amanecer completo: {self.hora_amanecer}")
+                    self.definicion_transicion()
+
+                elif modo == 2:
+                    hora_alarma = int(input("Hora de la alarma (0-23): "))
+                    minuto_alarma = int(input("Minuto de la alarma (0-59): "))
+                    self.momento_alarma = datetime.datetime.time(
+                        hora_alarma, minuto_alarma
+                    )
+                    self.definicion_transicion()
+
+                elif modo == 3:
+                    motor_luz.simular_despertador(
+                        self.momento_alarma, self.tiempo_transicion
+                    )
+
+                elif modo == 4:
+                    print("-------------------------------")
+                    print("Cerrando programa...")
+                    print("-------------------------------")
+                    os._exit(True)
+
+                else:
+                    print("Determina correctamente el modo...")
+
+            except ValueError:
+                print("Determina correctamente el modo...")
+
+    def cuerpo(self):
+        encendido = True
+        while encendido:
+            print("-------------------------------")
+            print("Simulacion de despertador solar")
+            self.configuracion_modos()
+
+
+Exe = exe()
+Exe.cuerpo()
