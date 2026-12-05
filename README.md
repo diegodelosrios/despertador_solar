@@ -38,7 +38,7 @@ Este módulo llama a la API para guardar la fecha y hora del amanecer del día s
     con su respectivo color.
 
   -'salir del programa': 
-    Ejecuta 'os._exit(True)'.
+    Ejecuta 'break', como dice el nombre, sale del programa.
 
 ***
 El programa se me ocurrió, y escribí en una hoja las ideas principales que requería, y, en resumen, una lluvia de ideas muy útiles (algunas), para el entendimiento del objetivo.

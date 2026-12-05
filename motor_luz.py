@@ -13,23 +13,23 @@ def calcular_color_rgb(progreso):
     return int(r), int(g), int(b)
 
 
-def calcular_progreso(m_alarma, t_trans, t_ahora):
-    td_trans = datetime.timedelta(minutes=t_trans)
-    ini = m_alarma - td_trans
+def calcular_progreso(momento_alarma, tiempo_transicion, tiempo_ahora):
+    tiempo_transicion = datetime.timedelta(minutes=tiempo_transicion)
+    inicio_despertador = momento_alarma - tiempo_transicion
 
-    seg = (t_ahora - ini).total_seconds()
-    seg_total = td_trans.total_seconds()
-    progreso = max(0.0, min(1.0, seg / seg_total))
+    segundo = (tiempo_ahora - inicio_despertador).total_seconds()
+    segundo_total = tiempo_transicion.total_seconds()
+    progreso = max(0.0, min(1.0, segundo / segundo_total))
 
     return progreso
 
 
-def simular_despertador(m_alarma, t_trans):
-    t_ahora = m_alarma - datetime.timedelta(minutes=t_trans)
+def simular_despertador(momento_alarma, tiempo_transicion):
+    tiempo_ahora = momento_alarma - datetime.timedelta(minutes=tiempo_transicion)
 
-    while t_ahora <= m_alarma:
-        minutos_restantes = int((m_alarma - t_ahora).total_seconds() // 60)
-        progreso = calcular_progreso(m_alarma, t_trans, t_ahora)
+    while tiempo_ahora <= momento_alarma:
+        minutos_restantes = int((momento_alarma - tiempo_ahora).total_seconds() // 60)
+        progreso = calcular_progreso(momento_alarma, tiempo_transicion, tiempo_ahora)
         r, g, b = calcular_color_rgb(progreso)
 
         print(
@@ -37,6 +37,6 @@ def simular_despertador(m_alarma, t_trans):
         )
 
         time.sleep(0.1)
-        t_ahora += datetime.timedelta(minutes=1)
+        tiempo_ahora += datetime.timedelta(minutes=1)
 
     print("¡Fin del tiempo, empieza la alarma!")

@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 import api_sol, motor_luz
 
 
-class Exe:
+class SimuladorDespertadorSolar:
 
     def __init__(self):
         self.amanecer = api_sol.obtener_horas_solares()
@@ -24,7 +24,7 @@ class Exe:
                         "Determina los minutos de transición solar antes de la alarma (5-60): "
                     )
                 )
-                if valor in range(5, 60):
+                if valor in range(5, 61):
                     self.tiempo_transicion = valor
                     break
                 print("Determina correctamente los minutos de transición...")
@@ -90,5 +90,5 @@ class Exe:
         self.configuracion_modos()
 
 
-app = Exe()
+app = SimuladorDespertadorSolar()
 app.cuerpo()
