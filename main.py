@@ -8,7 +8,7 @@ class Exe:
     def __init__(self):
         self.amanecer = api_sol.obtener_horas_solares()
         self.momento_alarma = self.amanecer
-        self.tiempo_transicion = 30  # Valor por defecto seguro
+        self.tiempo_transicion = 30
         self.mostrar_modos = [
             "1 · Sol real",
             "2 · Hora concreta",

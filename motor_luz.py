@@ -25,7 +25,6 @@ def calcular_progreso(m_alarma, t_trans, t_ahora):
 
 
 def simular_despertador(m_alarma, t_trans):
-    # Arrancamos la simulación justo cuando empieza el amanecer artificial
     t_ahora = m_alarma - datetime.timedelta(minutes=t_trans)
 
     while t_ahora <= m_alarma:
@@ -37,7 +36,7 @@ def simular_despertador(m_alarma, t_trans):
             f"\033[38;2;{r};{g};{b}mFaltan {minutos_restantes} minutos para la alarma | RGB: ({r}, {g}, {b})\033[0m"
         )
 
-        time.sleep(0.05)
+        time.sleep(0.1)
         t_ahora += datetime.timedelta(minutes=1)
 
     print("¡Fin del tiempo, empieza la alarma!")
